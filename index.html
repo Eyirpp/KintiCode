@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Creamos páginas web modernas, rápidas y que venden por ti. Diseño premium, tiendas online y SEO. ¡Convierte visitantes en clientes!">
+    <title>Kinti Code • Páginas que venden por ti</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="img/favic.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="stilo.css">
+</head>
+<body class="tail-container bg-slate-950 text-white overflow-x-hidden">
+    
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 bg-slate-950 flex items-center justify-center z-[9999]">
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mb-6"></div>
+            <div class="logo-font text-3xl font-semibold tracking-tighter text-yellow-400">KintiCode</div>
+            <p class="text-xs text-slate-400 mt-2 tracking-[3px]">CARGANDO EXPERIENCIA...</p>
+        </div>
+    </div>
+
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg shadow-yellow-400/50">
+                    <i class="fa-solid fa-bolt text-slate-950 text-2xl"></i>
+                </div>
+                <div class="logo-font text-3xl font-semibold tracking-tighter">KintiCode</div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="#servicios" onclick="smoothScrollTo('servicios')" class="hover:text-yellow-400 transition-colors">Servicios</a>
+                <a href="#portafolio" onclick="smoothScrollTo('portafolio')" class="hover:text-yellow-400 transition-colors">Portafolio</a>
+                <a href="#planes" onclick="smoothScrollTo('planes')" class="hover:text-yellow-400 transition-colors">Planes</a>
+                <a href="#testimonios" onclick="smoothScrollTo('testimonios')" class="hover:text-yellow-400 transition-colors">Testimonios</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contacto" onclick="smoothScrollTo('contacto')" 
+                   class="hidden md:block px-8 py-3 bg-white text-slate-950 rounded-2xl font-semibold text-sm hover:bg-yellow-400 transition-all active:scale-95">
+                    Cotizar ahora
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-6 py-8">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#servicios" onclick="toggleMobileMenu()" class="hover:text-yellow-400">Servicios</a>
+                <a href="#portafolio" onclick="toggleMobileMenu()" class="hover:text-yellow-400">Portafolio</a>
+                <a href="#planes" onclick="toggleMobileMenu()" class="hover:text-yellow-400">Planes</a>
+                <a href="#testimonios" onclick="toggleMobileMenu()" class="hover:text-yellow-400">Testimonios</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" 
+                    class="mt-6 py-4 bg-yellow-400 text-slate-950 rounded-3xl text-center font-bold">Solicitar cotización</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <!-- Animated particles layer -->
+        <canvas id="particles" class="absolute inset-0 pointer-events-none z-10 opacity-30"></canvas>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-28 pb-20 relative z-20">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <!-- Left content -->
+                <div class="md:col-span-7" data-aos="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white/10 px-6 py-2 rounded-3xl text-sm mb-8 backdrop-blur-md">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="font-medium">Disponible para nuevos proyectos en marzo</span>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter logo-font mb-6">
+                        Creamos páginas web<br>que <span class="text-yellow-400">venden por ti</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-300 max-w-lg mb-12">
+                        Diseño ultra moderno • Velocidad extrema • Optimizado para conversiones.<br>
+                        Tu negocio merece una web que convierta 24/7.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-5">
+                        <!-- Botón UIverse style -->
+                        <button onclick="document.getElementById('portafolio').scrollIntoView({behavior:'smooth'})" 
+                                class="btn-uv group px-10 py-5 bg-yellow-400 text-slate-950 rounded-3xl font-semibold text-lg flex items-center gap-3 hover:scale-105 active:scale-95 shadow-2xl shadow-yellow-400/50">
+                            <span>Ver portafolio</span>
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-2"></i>
+                        </button>
+                        
+                        <button onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})" 
+                                class="btn-uv group px-10 py-5 border-2 border-white/70 hover:border-white rounded-3xl font-semibold text-lg flex items-center gap-3 transition-all hover:bg-white/10">
+                            Solicitar cotización
+                        </button>
+                    </div>
+                    
+                    <div class="mt-16 flex items-center gap-8 text-sm">
+                        <div class="flex -space-x-4">
+                            <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-2xl overflow-hidden">
+                                <img src="https://picsum.photos/id/64/64" alt="" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-2xl overflow-hidden">
+                                <img src="https://picsum.photos/id/201/64" alt="" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-8 h-8 bg-slate-700 border-2 border-slate-950 rounded-2xl overflow-hidden">
+                                <img src="https://picsum.photos/id/29/64" alt="" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex text-yellow-400 text-sm">★★★★★</div>
+                            <p class="text-xs text-slate-400">Más de 87 clientes felices</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right visual -->
+                <div class="md:col-span-5 relative" data-aos="fade-left" data-aos-delay="300">
+                    <div class="glass rounded-3xl p-4 shadow-2xl">
+                        <div class="bg-slate-900 rounded-3xl overflow-hidden">
+                            <!-- Fake browser window -->
+                            <div class="flex items-center gap-2 px-5 py-3 bg-slate-950 border-b border-white/10">
+                                <div class="flex gap-1.5">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                </div>
+                                <div class="flex-1 text-center text-xs text-slate-400">tu-negocio.com</div>
+                            </div>
+                            <div class="p-8 bg-gradient-to-br from-violet-950 to-slate-900 min-h-[380px] flex items-center justify-center relative">
+                                <div class="text-center">
+                                    <div class="text-8xl font-bold logo-font text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-white mb-4">+340%</div>
+                                    <p class="text-2xl font-medium">en ventas con nuestra web</p>
+                                    <div class="mt-8 flex justify-center gap-4">
+                                        <div class="px-6 py-2 bg-white/10 rounded-2xl text-sm">Landing page</div>
+                                        <div class="px-6 py-2 bg-white/10 rounded-2xl text-sm">Tienda Shopify</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Floating badge -->
+                                <div class="absolute -top-6 -right-6 bg-yellow-400 text-slate-950 text-xs font-bold px-8 py-3 rounded-3xl rotate-12 shadow-xl">
+                                    PROYECTO EN VIVO
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust badges -->
+                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-6 bg-slate-900 glass px-8 py-4 rounded-3xl">
+                        <div class="flex items-center gap-2 text-xs">
+                            <i class="fa-solid fa-shield-halved text-green-400"></i>
+                            <span>Seguro SSL</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <i class="fa-solid fa-bolt text-yellow-400"></i>
+                            <span>99% velocidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs opacity-60">
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-white to-transparent"></div>
+            <span class="tracking-widest">SCROLL</span>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-yellow-400 text-sm font-bold tracking-widest">SERVICIOS</span>
+                <h2 class="text-5xl font-semibold logo-font tracking-tighter mt-3">Lo que hacemos</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card glass rounded-3xl p-8 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-16 w-16 bg-gradient-to-br from-violet-400 to-indigo-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        🎨
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Diseño Web Premium</h3>
+                    <p class="text-slate-400 mb-8">Webs que convierten visitantes en clientes.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Diseño moderno y 100% personalizado</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Experiencia optimizada para vender</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Adaptado a todos los dispositivos</li>
+                    </ul>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="service-card glass rounded-3xl p-8 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-16 w-16 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        🛒
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Tiendas Online</h3>
+                    <p class="text-slate-400 mb-8">Tu negocio vendiendo 24/7 sin límites.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Integración de pagos online</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Gestión de productos e inventario</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Optimización para aumentar ventas</li>
+                    </ul>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="service-card glass rounded-3xl p-8 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-16 w-16 bg-gradient-to-br from-rose-400 to-orange-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        📈
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Landing Pages + SEO</h3>
+                    <p class="text-slate-400 mb-8">Atrae clientes y escala tu negocio.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Páginas enfocadas en conversión</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> SEO para aparecer en Google</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-yellow-400"></i> Carga rápida y alto rendimiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO -->
+    <section id="portafolio" class="py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-end mb-12" data-aos="fade-up">
+            <div>
+                <span class="text-yellow-400 text-sm font-bold">PROYECTOS RECIENTES</span>
+                <h2 class="text-5xl font-semibold logo-font tracking-tighter">Nuestro trabajo</h2>
+            </div>
+            
+            <button id="load-more-btn"
+                    class="hidden md:flex items-center gap-3 text-sm font-medium group px-6 py-3 border border-yellow-400/50 hover:border-yellow-400 rounded-2xl transition-all">
+                Ver todos los proyectos
+                <span class="transition-transform group-hover:translate-x-3">→</span>
+            </button>
+        </div>
+       
+        <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Los 3 proyectos iniciales se mantienen igual -->
+            <!-- Proyecto 1 -->
+            <div class="portfolio-item rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-up">
+                <img src="img/caffe.png" alt="Proyecto 1" class="w-full h-80 object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-end p-8">
+                    <div>
+                        <p class="text-yellow-400 text-sm mb-1">Caffee Party</p>
+                        <h4 class="text-2xl font-semibold">cafetería + música + vibra de fiesta = caffe party</h4>
+                        <button onclick="window.open('https://eyirpp.github.io/PA-2/index.html','_blank')" 
+                                class="mt-6 px-8 py-3 bg-white text-black rounded-2xl text-sm font-medium flex items-center gap-2 hover:bg-yellow-400">
+                            Ver demo <i class="fa-solid fa-external-link"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+                
+                <!-- Proyecto 2 -->
+                <div class="portfolio-item rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/desing.png" alt="Proyecto 2" class="w-full h-80 object-cover">
+                    <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-end p-8">
+                        <div>
+                            <p class="text-yellow-400 text-sm mb-1">Tienda Virtual</p>
+                            <h4 class="text-2xl font-semibold">Plataforma para comprar online.</h4>
+                            <button onclick="window.open('https://eyirpp.github.io/integral/index.html','_blank')" 
+                                    class="mt-6 px-8 py-3 bg-white text-black rounded-2xl text-sm font-medium flex items-center gap-2 hover:bg-yellow-400">
+                                Ver demo <i class="fa-solid fa-external-link"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 3 -->
+                <div class="portfolio-item rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <img src="img/finanzas.png" alt="Proyecto 3" class="w-full h-80 object-cover">
+                    <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-end p-8">
+                        <div>
+                            <p class="text-yellow-400 text-sm mb-1">Finanzas</p>
+                            <h4 class="text-2xl font-semibold">Empresa que gestiona dinero (préstamos e inversiones)</h4>
+                            <button onclick="window.open('https://eyirpp.github.io/Lumina-Finanzas/','_blank')" 
+                                    class="mt-6 px-8 py-3 bg-white text-black rounded-2xl text-sm font-medium flex items-center gap-2 hover:bg-yellow-400">
+                                Ver demo <i class="fa-solid fa-external-link"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANES -->
+    <section id="planes" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-yellow-400 uppercase text-sm tracking-widest font-bold">Elige tu plan</span>
+                <h2 class="text-5xl font-semibold logo-font tracking-tighter mt-3">Precios transparentes</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Básico -->
+                <div class="glass rounded-3xl p-10" data-aos="zoom-in">
+                    <div class="text-sm font-medium text-slate-400 mb-2">BÁSICO</div>
+                    <div class="text-6xl font-bold logo-font tracking-tighter mb-1">S/ 400</div>
+                    <p class="text-slate-400 text-sm mb-8">Ideal para emprendedores que quieren presencia online rápida</p>
+                    
+                    <ul class="space-y-6 mb-12 text-sm">
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Web de 1 a 4 secciones</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño moderno y adaptable (celular, tablet y PC)</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Integración con redes sociales</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Botón de WhatsApp optimizado para clientes</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño personalizado según tu marca</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Soporte por 1 mes</li>
+                    </ul>
+                    
+                    <button onclick="alert('¡Perfecto! Te contactaremos en minutos 🚀')" 
+                            class="w-full py-6 bg-white text-black rounded-3xl font-semibold text-lg btn-uv">Elegir Básico</button>
+                </div>
+                
+                <!-- Profesional (destacado) -->
+                <div class="pricing-pro glass rounded-3xl p-10 border border-yellow-400/30 relative scale-110 z-10 shadow-2xl shadow-yellow-400/30" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-sm font-medium text-yellow-400 mb-2">PROFESIONAL</div>
+                    <div class="text-6xl font-bold logo-font tracking-tighter mb-1">S/ 700</div>
+                    <p class="text-slate-400 text-sm mb-8">Perfecto para negocios que buscan crecer y captar más clientes</p>
+                    
+                    <ul class="space-y-6 mb-12 text-sm">
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Web de 4 a 7 secciones</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño profesional y adaptable</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Integración con redes sociales</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Botón de WhatsApp optimizado</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño estratégico enfocado en conversión</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Optimización básica SEO (para aparecer en Google)</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Soporte por 2 meses</li>
+                    </ul>
+                    
+                    <button onclick="alert('¡Genial elección! Te enviaremos el contrato ahora 🔥')" 
+                            class="w-full py-6 bg-yellow-400 text-slate-950 rounded-3xl font-semibold text-lg btn-uv">Elegir Profesional</button>
+                </div>
+                
+                <!-- Premium -->
+                <div class="glass rounded-3xl p-10" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-sm font-medium text-slate-400 mb-2">PREMIUM</div>
+                    <div class="text-6xl font-bold logo-font tracking-tighter mb-1">S/ 1000</div>
+                    <p class="text-slate-400 text-sm mb-8">Para marcas que quieren destacar y vender más online</p>
+                    
+                    <ul class="space-y-6 mb-12 text-sm">
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Web de 7 a 12 secciones</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño premium, moderno y 100% personalizado</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Integración completa con redes sociales</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Botón de WhatsApp optimizado</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Diseño enfocado en ventas y conversión</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Optimización SEO básica</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Soporte por 3 meses</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> Prioridad en entrega</li>
+                    </ul>
+                    
+                    <button onclick="alert('¡Estás a un paso de la web de tus sueños! 💼')" 
+                            class="w-full py-6 bg-white text-black rounded-3xl font-semibold text-lg btn-uv">Elegir Premium</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-semibold logo-font tracking-tighter">Lo que dicen nuestros clientes</h2>
+            </div>
+            
+            <div class="swiper mySwiper max-w-4xl mx-auto">
+                <div class="swiper-wrapper">
+                    <!-- Testimonio 1 -->
+                    <div class="swiper-slide">
+                        <div class="glass rounded-3xl p-10">
+                            <div class="flex items-center gap-4 mb-8">
+                                <img src="https://picsum.photos/id/64/64" alt="" class="w-14 h-14 rounded-2xl object-cover">
+                                <div>
+                                    <p class="font-semibold">Laura Mendoza</p>
+                                    <p class="text-xs text-slate-400">Fundadora • Café Nómade</p>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed">"Mi web pasó de cero ventas a +S/ 47,000 en el primer mes. El equipo entendió perfectamente mi marca. ¡10/10!"</p>
+                            <div class="flex text-yellow-400 mt-8">★★★★★</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonio 2 -->
+                    <div class="swiper-slide">
+                        <div class="glass rounded-3xl p-10">
+                            <div class="flex items-center gap-4 mb-8">
+                                <img src="https://picsum.photos/id/201/64" alt="" class="w-14 h-14 rounded-2xl object-cover">
+                                <div>
+                                    <p class="font-semibold">Carlos Rivera</p>
+                                    <p class="text-xs text-slate-400">CEO • FitFlow App</p>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed">"La landing page que crearon convirtió el 28% de los visitantes. Ahora estamos en el top de descargas en Perú."</p>
+                            <div class="flex text-yellow-400 mt-8">★★★★★</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonio 3 -->
+                    <div class="swiper-slide">
+                        <div class="glass rounded-3xl p-10">
+                            <div class="flex items-center gap-4 mb-8">
+                                <img src="https://picsum.photos/id/29/64" alt="" class="w-14 h-14 rounded-2xl object-cover">
+                                <div>
+                                    <p class="font-semibold">Valeria Torres</p>
+                                    <p class="text-xs text-slate-400">Dueña • Luxe Boutique</p>
+                                </div>
+                            </div>
+                            <p class="text-lg leading-relaxed">"La tienda online es increíblemente rápida y fácil de usar. Mis clientes me preguntan quién la diseñó. ¡Recomendadísima!"</p>
+                            <div class="flex text-yellow-400 mt-8">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="swiper-pagination mt-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="bg-gradient-to-r from-yellow-400 to-amber-400 py-20">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="text-5xl font-bold text-slate-950 logo-font tracking-tighter mb-6">¿Listo para tener tu página web que realmente vende?</h2>
+            <p class="text-xl text-slate-900/80 mb-10">En menos de 48 horas tendrás una propuesta personalizada.</p>
+            <button onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})" 
+                    class="px-16 py-7 bg-slate-950 text-white rounded-3xl text-2xl font-semibold shadow-2xl shadow-slate-950/50 hover:scale-105 transition-all btn-uv">
+                ¡Quiero mi web!
+            </button>
+        </div>
+    </div>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="py-24 bg-slate-950">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <span class="px-6 py-2 bg-white/10 text-xs rounded-3xl">ÚLTIMO PASO</span>
+            <h2 class="text-5xl font-semibold logo-font tracking-tighter mt-4">Cuéntanos tu proyecto</h2>
+        </div>
+        
+        <form id="contact-form" action="https://formspree.io/f/xojpdkrb" method="POST" class="glass rounded-3xl p-12 space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-xs font-medium mb-2 text-slate-400">Nombre completo</label>
+                    <input type="text" name="nombre" required class="input-focus w-full bg-transparent border border-white/30 focus:border-yellow-400 rounded-3xl px-7 py-6 text-lg outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium mb-2 text-slate-400">Email de contacto</label>
+                    <input type="email" name="email" required class="input-focus w-full bg-transparent border border-white/30 focus:border-yellow-400 rounded-3xl px-7 py-6 text-lg outline-none">
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-xs font-medium mb-2 text-slate-400">¿Qué tipo de web necesitas?</label>
+                <select name="tipo" required class="input-focus w-full bg-transparent border border-white/30 focus:border-yellow-400 rounded-3xl px-7 py-6 text-lg outline-none">
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Landing">Landing Page</option>
+                    <option value="Tienda">Tienda Online</option>
+                    <option value="Corporativa">Página Corporativa</option>
+                    <option value="Rediseño">Rediseño de web existente</option>
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-xs font-medium mb-2 text-slate-400">Cuéntanos brevemente tu idea</label>
+                <textarea name="mensaje" rows="5" required class="input-focus w-full bg-transparent border border-white/30 focus:border-yellow-400 rounded-3xl px-7 py-6 text-lg outline-none resize-none"></textarea>
+            </div>
+            
+            <button type="submit" id="submit-btn"
+                    class="w-full py-7 bg-yellow-400 text-slate-950 rounded-3xl font-semibold text-xl flex items-center justify-center gap-4 hover:bg-white transition-colors">
+                <span id="btn-text">Enviar mensaje</span>
+                <span id="loader" class="hidden w-6 h-6 border-4 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+            </button>
+        </form>
+        
+        <!-- Mensaje de éxito -->
+        <div id="success-message" class="hidden mt-8 text-center bg-emerald-400/10 border border-emerald-400 text-emerald-400 rounded-3xl p-8">
+            <i class="fa-solid fa-check-circle text-5xl mb-4"></i>
+            <p class="text-2xl font-medium">¡Mensaje recibido!</p>
+            <p class="mt-2 text-emerald-300">Te contactaremos en menos de 2 horas por WhatsApp o correo.</p>
+        </div>
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-16">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-9 h-9 bg-yellow-400 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-bolt text-slate-950 text-3xl"></i>
+                    </div>
+                    <div class="logo-font text-4xl font-bold tracking-tighter">KintiCode</div>
+                </div>
+                <p class="max-w-sm text-slate-400">Páginas web modernas que realmente convierten. Diseñadas en Lima para el mundo.</p>
+                
+                <div class="flex gap-6 mt-12">
+                    <a href="#" class="text-2xl hover:text-yellow-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-2xl hover:text-yellow-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="text-2xl hover:text-yellow-400 transition"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3">
+                <p class="uppercase text-xs font-medium mb-6">Enlaces rápidos</p>
+                <div class="space-y-4 text-slate-300">
+                    <a href="#servicios" class="block hover:text-white">Servicios</a>
+                    <a href="#portafolio" class="block hover:text-white">Portafolio</a>
+                    <a href="#planes" class="block hover:text-white">Planes</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4">
+                <p class="uppercase text-xs font-medium mb-6">¿Listo para empezar?</p>
+                <a href="https://wa.me/51917986813" target="_blank"
+                    class="flex items-center gap-4 bg-white/10 hover:bg-white/20 transition-all rounded-3xl p-6 group">
+                    <div class="w-12 h-12 bg-green-400 rounded-2xl flex items-center justify-center text-3xl">📱</div>
+                    <div>
+                        <p class="font-medium">Chatea por WhatsApp</p>
+                        <p class="text-xs text-emerald-400">+51 917 986 813</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-right ml-auto text-3xl group-hover:translate-x-3 transition"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="text-center text-xs text-slate-500 mt-20">
+            © 2026 KintiCode Studio • Hecho con ❤️ en Lima, Perú
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
